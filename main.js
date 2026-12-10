@@ -1,0 +1,10 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter} from 'react-router-dom';
+import htm from 'htm';
+import App from './App.js';
+import {loadContent} from './lib.js';
+import './styles.css';
+const html=htm.bind(React.createElement);
+const root=createRoot(document.getElementById('root'));
+Promise.race([loadContent(),new Promise(r=>setTimeout(r,3500))]).finally(()=>root.render(html`<${BrowserRouter}><${App}/><//>`));
